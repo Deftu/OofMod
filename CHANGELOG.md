@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [5.0.0]
+
+### Added
+
+- Fabric support for 1.21.1, 1.21.11 and 26.1 to 26.4, and Ornithe support for 1.8.9.
+- Settings in the OneConfig menu. Run `/oofmod` to open them.
+- Kill sounds that work on any server, with their own sounds for melee, bow, fishing rod and throwable kills.
+- Sounds for final kills, multi kills and kill streaks.
+- Rising pitch during a kill streak.
+- An option to count mob kills.
+- Death sounds from your health, death messages in chat and YOU DIED titles.
+- Win sounds from win titles and from the winners listed in chat.
+- Built-in kill, death and win messages for vanilla, Hypixel, Hoplite and MCC Island.
+- A Servers page for adding other servers' messages, with a box to try a chat line.
+- 15 Minecraft sounds to pick from, plus your own OGG, MP3, FLAC, WAV, AIFF or AU files, or a random file from a folder.
+- Volume and pitch for each sound, and an option to vary the pitch.
+- Sounds follow your Master and Players volume on every version.
+- A Stop button and a Stop sounds key to cut playing sounds short.

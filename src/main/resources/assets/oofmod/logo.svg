@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    <rect width="1024" height="1024" fill="#C33F3F"/>
+    <mask id="skull-shadow">
+        <rect width="1024" height="1024" fill="#fff"/>
+        <g fill="#000" transform="translate(-40 -36)">
+            <circle cx="330" cy="320" r="190"/>
+            <rect x="222" y="410" width="216" height="150" rx="36"/>
+        </g>
+    </mask>
+    <g transform="translate(-10 -20) rotate(-14 330 360)">
+        <g fill="#EDAFAF">
+            <circle cx="330" cy="320" r="190"/>
+            <rect x="222" y="410" width="216" height="150" rx="36"/>
+        </g>
+        <g fill="#E7928F" mask="url(#skull-shadow)">
+            <circle cx="330" cy="320" r="190"/>
+            <rect x="222" y="410" width="216" height="150" rx="36"/>
+        </g>
+        <ellipse cx="258" cy="330" rx="56" ry="60" fill="#D36765"/>
+        <ellipse cx="402" cy="330" rx="56" ry="60" fill="#D36765"/>
+        <path d="M330 392L352 436H308Z" fill="#D36765" stroke="#D36765" stroke-width="16" stroke-linejoin="round"/>
+        <g stroke="#D36765" stroke-width="18" stroke-linecap="round">
+            <line x1="286" y1="486" x2="286" y2="536"/>
+            <line x1="330" y1="486" x2="330" y2="536"/>
+            <line x1="374" y1="486" x2="374" y2="536"/>
+        </g>
+    </g>
+    <g transform="translate(-6 10) rotate(7 620 640)">
+        <g fill="none" stroke="#C33F3F" stroke-width="116" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M420 572H500L630 470V820L500 718H420A20 20 0 0 1 400 698V592A20 20 0 0 1 420 572Z"/>
+        </g>
+        <path d="M420 572H500L630 470V820L500 718H420A20 20 0 0 1 400 698V592A20 20 0 0 1 420 572Z" fill="#D4D4D9" stroke="#D4D4D9" stroke-width="44" stroke-linejoin="round"/>
+        <circle cx="452" cy="645" r="30" fill="#C33F3F"/>
+        <g fill="none" stroke="#D4D4D9" stroke-width="52" stroke-linecap="round">
+            <path d="M712 568A110 110 0 0 1 712 722"/>
+            <path d="M790 498A205 205 0 0 1 790 792"/>
+        </g>
+    </g>
+</svg>

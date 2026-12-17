@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "compatibilityLevel": "${java}",
+  "minVersion": "0.8",
+  "package": "dev.deftu.oofmod.mixin",
+  "plugin": "dev.deftu.oofmod.mixin.OofModMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "AttackMixin",
+    "EntityEventMixin",
+    "TitleMixin"
+  ]
+}

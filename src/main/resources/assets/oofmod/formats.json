@@ -1,0 +1,38 @@
+{
+  "parts": {
+    "NAME": "\\w{1,16}",
+    "PREFIX": "(?:\\[[^\\]]{0,3}] )?(?:ELIMINATION! )?",
+    "BEFORE_KILLER": "(?:by|to|with|for|from|of|on|as|against|fighting|escape|meet|seeing|withstand|hurt|because of)",
+    "TAIL": "(?:'s [\\w' -]{1,40}?)?(?: (?:using|with) [^:<>]{1,60}?)?(?: ?[.!]+)?(?: ?[(\\[][^)\\]]{0,40}[)\\]])?"
+  },
+  "kills": [
+    { "server": "Hypixel Pit", "pattern": "^KILL! on (?:\\[[^\\]]{1,12}] )?(?<victim>{NAME})\\b" },
+    { "server": "Hypixel Pit", "pattern": "^DEATH! by (?:\\[[^\\]]{1,12}] )?(?<killer>{NAME})\\b" },
+    { "server": "Any", "pattern": "^You (?:killed|slew|eliminated|finished off) (?<victim>{NAME})\\b" },
+    { "server": "Any", "pattern": "^You (?:were|got) [^:<>]{1,60}? by (?<killer>{NAME}){TAIL}$" },
+    { "server": "Hypixel Duels", "pattern": "^(?<killer>{NAME}) was too hot for (?<victim>{NAME})\\.?$" },
+    { "server": "Hypixel Duels", "pattern": "^(?<killer>{NAME}) made (?<victim>{NAME}) walk the plank\\.?$" },
+    { "server": "Any", "pattern": "^{PREFIX}(?<killer>{NAME}) (?:killed|slew|eliminated|finished off|knocked out) (?<victim>{NAME}){TAIL}$" },
+    { "server": "Hypixel Bed Wars", "pattern": "^(?<victim>{NAME}) was (?<killer>{NAME})'s final #[\\d,]+\\.?$" },
+    { "server": "Vanilla, Hypixel, Hoplite, MCC Island and most others", "pattern": "^{PREFIX}(?<victim>{NAME})(?:'s)? [^:<>]{2,90}? {BEFORE_KILLER}(?: the knight)? (?<killer>{NAME}){TAIL}$" }
+  ],
+  "finalKill": "\\s*\\(?FINAL KILL[!)]?\\s*$",
+  "notKills": ["Bed was", "BED DESTRUCTION"],
+  "deaths": [
+    " died", " drowned", " fell ", " starved", " suffocated", " burned to death", " burnt to a crisp",
+    " went up in flames", " walked into", " tried to swim in lava", " hit the ground too hard", " blew up",
+    " withered away", " froze to death", " experienced kinetic energy", " discovered the floor",
+    " left the confines", " didn't want to live", " was killed", " was slain", " was shot", " was blown up",
+    " was squashed", " was squished", " was pricked", " was impaled", " was stung", " was fireballed",
+    " was pummeled", " was struck", " was skewered", " was obliterated", " was poked", " was frozen",
+    " was roasted", " was doomed", " was eliminated", " was knocked", " was thrown", " was assassinated"
+  ],
+  "winners": [
+    "^(?:Winners?|Winning Team) ?[:-] (?<names>.{1,200})$",
+    "^(?:\\[[^\\]]{1,24}] )?(?<names>{NAME}) (?:won the (?:game|match|duel)|wins the game)!?$"
+  ],
+  "winTitles": ["VICTORY", "YOU WIN", "WINNER"],
+  "deathTitles": ["YOU DIED", "TOASTED", "GET REKT", "SQUASHED"],
+  "bowWords": ["shot", "bow", "arrow", "marksmanship", "sniped"],
+  "throwableWords": ["impaled", "trident", "snowball", "egg", "pearl"]
+}
