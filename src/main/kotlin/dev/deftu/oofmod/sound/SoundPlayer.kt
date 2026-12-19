@@ -95,7 +95,7 @@ object SoundPlayer {
 
             LoadedSound(key, audio).also {
                 cache[key.path] = it
-                warned.removeAll { it == key.path || (it is SoundKey && it.path == key.path) }
+                warned.removeAll { warning -> warning == key.path || (warning is SoundKey && warning.path == key.path) }
             }
         } catch (e: Throwable) {
             OofMod.LOGGER.error("Failed to load sound {}", file, e)
