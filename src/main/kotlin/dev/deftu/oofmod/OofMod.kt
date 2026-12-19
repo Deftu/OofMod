@@ -19,9 +19,8 @@ import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigDestination
 import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPages
 
 object OofMod : ClientModInitializer {
-    const val NAME = "@MOD_NAME@"
-    const val ID = "@MOD_ID@"
-    const val VERSION = "@MOD_VERSION@"
+    const val NAME = "OofMod"
+    const val ID = "oofmod"
     const val ICON = "/assets/oofmod/oofmod.svg"
 
     @JvmField
@@ -33,7 +32,12 @@ object OofMod : ClientModInitializer {
         ServerMessages.reload()
         EventManager.register(TickEvent.End::class.java) { _: TickEvent.End -> if (OofModConfig.detection.enabled) DeathDetector.onTick() }
         EventManager.register(ChatEvent.Receive::class.java) { event: ChatEvent.Receive -> onChat(event) }
-        CommandManager.register(CommandManager.literal(ID).executes { openConfig(); 1 })
+        CommandManager.register(
+            CommandManager.literal(ID).executes {
+                openConfig()
+                1
+            }
+        )
     }
 
     private fun onChat(event: ChatEvent.Receive) {

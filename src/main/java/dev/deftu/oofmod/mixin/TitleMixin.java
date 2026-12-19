@@ -14,7 +14,7 @@ import net.minecraft.client.gui.Hud;
 //?} else if >=1.21 {
 /*import net.minecraft.client.gui.Gui;
 *///?} else {
-/*import net.minecraft.client.gui.GameGui;
+/*import net.minecraft.client.gui.Gui;
 *///?}
 
 //? if >=26.2 {
@@ -22,7 +22,7 @@ import net.minecraft.client.gui.Hud;
 //?} else if >=1.21 {
 /*@Mixin(Gui.class)
 *///?} else {
-/*@Mixin(GameGui.class)
+/*@Mixin(Gui.class)
 *///?}
 public class TitleMixin {
     //? if <1.9 {
