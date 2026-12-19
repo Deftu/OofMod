@@ -2,39 +2,33 @@ package dev.deftu.oofmod.platform
 
 import dev.deftu.oofmod.detect.KillType
 import dev.deftu.oofmod.sound.SoundChoice
-
-//? if >=1.21 {
 import net.minecraft.client.Minecraft
-import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
+
+//? if >=1.21 {
+import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.world.entity.projectile.FishingHook
 import net.minecraft.world.entity.projectile.Projectile
 //?} else {
-/*import net.minecraft.client.Minecraft
-import net.minecraft.client.sound.SoundCategory
-import net.minecraft.client.sound.instance.SoundInstance
-import net.minecraft.entity.Entity
-import net.minecraft.entity.FishingBobberEntity
-import net.minecraft.entity.living.player.PlayerEntity as Player
-import net.minecraft.entity.projectile.ArrowEntity
+/*import net.minecraft.entity.FishingBobberEntity
 import net.minecraft.entity.projectile.ThrownEntity
 import net.minecraft.item.EggItem
 import net.minecraft.item.EnderPearlItem
 import net.minecraft.item.SnowballItem
-import net.minecraft.resource.Identifier
 *///?}
 //? if >=1.21.11 {
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident
-//?} else if >=1.21 {
+//?} else {
 /*import net.minecraft.resources.ResourceLocation as Identifier
 import net.minecraft.world.entity.projectile.AbstractArrow
-import net.minecraft.world.entity.projectile.ThrownTrident
 *///?}
+//? if >=1.21 <1.21.11
+/*import net.minecraft.world.entity.projectile.ThrownTrident*/
 
 object Platform {
     // How far from a hurt target a projectile can be and still count as what hit it.
@@ -57,7 +51,7 @@ object Platform {
         //?} else {
         /*val session = minecraft.getSession()
         val id = session.getProfile().getId() ?: return session.getUsername()
-        return minecraft.getNetworkHandler()?.getOnlinePlayer(id)?.getProfile()?.getName() ?: session.getUsername()
+        return minecraft.connection?.getPlayerInfo(id)?.getProfile()?.getName() ?: session.getUsername()
         *///?}
     }
 
@@ -81,12 +75,16 @@ object Platform {
     fun projectileType(direct: Any?): KillType? = when (direct) {
         //? if >=1.21 {
         is FishingHook -> KillType.ROD
+
         is ThrownTrident -> KillType.THROWABLE
+
         is AbstractArrow -> KillType.BOW
+
         is Projectile -> KillType.THROWABLE
+
         //?} else {
         /*is FishingBobberEntity -> KillType.ROD
-        is ArrowEntity -> KillType.BOW
+        is AbstractArrow -> KillType.BOW
         is ThrownEntity -> KillType.THROWABLE
         *///?}
         else -> null
@@ -109,8 +107,8 @@ object Platform {
         val level = minecraft.level ?: return null
         return level.getEntities(entity, entity.boundingBox.inflate(PROJECTILE_RANGE))
         //?} else {
-        /*val world = minecraft.world ?: return null
-        return world.getEntities(entity, entity.getShape().grown(PROJECTILE_RANGE, PROJECTILE_RANGE, PROJECTILE_RANGE))
+        /*val world = minecraft.level ?: return null
+        return world.getEntities(entity, entity.boundingBox.grown(PROJECTILE_RANGE, PROJECTILE_RANGE, PROJECTILE_RANGE))
         *///?}
     }
 
@@ -119,10 +117,10 @@ object Platform {
         return (projectile as Projectile).owner === player
         //?} else {
         /*return when (projectile) {
-            is ArrowEntity -> projectile.shooter === player
+            is AbstractArrow -> projectile.shooter === player
             is FishingBobberEntity -> projectile.thrower === player
             // Thrown items don't know their thrower on 1.8.9, so holding one is the best hint.
-            else -> player.getItemInHand()?.getItem().let { it is SnowballItem || it is EggItem || it is EnderPearlItem }
+            else -> player.mainHandItem?.getItem().let { it is SnowballItem || it is EggItem || it is EnderPearlItem }
         }
         *///?}
     }
@@ -133,7 +131,7 @@ object Platform {
         //? if >=1.21 {
         return options.getSoundSourceVolume(SoundSource.MASTER) * options.getSoundSourceVolume(SoundSource.PLAYERS)
         //?} else {
-        /*return options.getSoundCategoryVolume(SoundCategory.MASTER) * options.getSoundCategoryVolume(SoundCategory.PLAYERS)
+        /*return options.getSoundCategoryVolume(SoundSource.MASTER) * options.getSoundCategoryVolume(SoundSource.PLAYERS)
         *///?}
     }
 

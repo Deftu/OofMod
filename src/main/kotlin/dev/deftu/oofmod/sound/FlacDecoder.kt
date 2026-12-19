@@ -58,7 +58,8 @@ internal object FlacDecoder {
         if (sampleRate == 0) throw IOException("The FLAC file has no stream info")
         val output = PcmOutput()
         try {
-            while (!output.full && decodeFrame(bits, channels, depth, output)) Unit
+            var more = true
+            while (more && !output.full) more = decodeFrame(bits, channels, depth, output)
         } catch (_: EOFException) {
             // A cut-off last frame still leaves everything before it playable.
         }
@@ -155,7 +156,9 @@ internal object FlacDecoder {
         val depth = frameDepth - wasted
         when (type) {
             0 -> out.fill(bits.readSigned(depth))
+
             1 -> for (i in out.indices) out[i] = bits.readSigned(depth)
+
             in 8..12 -> {
                 val order = type - 8
                 for (i in 0 until order) out[i] = bits.readSigned(depth)

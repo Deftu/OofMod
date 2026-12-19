@@ -1,8 +1,8 @@
 package dev.deftu.oofmod.detect
 
+import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.google.gson.JsonParser
 import dev.deftu.oofmod.OofMod
 import dev.deftu.oofmod.config.OofModConfig
 import java.io.InputStreamReader
@@ -75,11 +75,7 @@ object MessageFormatLoader {
     }
 
     private fun parse(reader: Reader): JsonObject =
-        //? if >=1.21 {
-        JsonParser.parseReader(reader).asJsonObject
-        //?} else {
-        /*JsonParser().parse(reader).asJsonObject
-        *///?}
+        Gson().fromJson(reader, JsonObject::class.java)
 
     private fun strings(array: JsonArray?): Array<String> {
         if (array == null) return emptyArray()

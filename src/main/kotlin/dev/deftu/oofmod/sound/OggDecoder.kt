@@ -54,6 +54,7 @@ internal object OggDecoder {
             while (headers < 3) {
                 when (sync.pageout(page)) {
                     0 -> if (!feed()) throw IOException("The file ends before its Vorbis headers do")
+
                     1 -> {
                         stream.pagein(page)
                         while (headers < 3) {
@@ -77,6 +78,7 @@ internal object OggDecoder {
             while (!ended && !output.full) {
                 when (sync.pageout(page)) {
                     0 -> if (!feed()) ended = true
+
                     1 -> {
                         stream.pagein(page)
                         while (!output.full) {
@@ -88,7 +90,7 @@ internal object OggDecoder {
                             while (!output.full) {
                                 val samples = dsp.synthesis_pcmout(pcm, offsets)
                                 if (samples <= 0) break
-                                val channelData = pcm[0]!!
+                                val channelData = checkNotNull(pcm[0])
                                 for (i in 0 until samples) {
                                     for (channel in 0 until channels) {
                                         val sample = channelData[channel][offsets[channel] + i] * 32767f

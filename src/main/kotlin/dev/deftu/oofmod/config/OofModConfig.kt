@@ -38,7 +38,10 @@ object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofM
     var randomPitch by switch(name = "Vary the pitch", def = false, description = "Plays each sound a little higher or lower, so repeats don't sound the same.", category = SOUNDS, subcategory = GENERAL)
     var stopKey by keybind(
         name = "Stop sounds key",
-        def = KeybindHelper.builder().action { pressed: Boolean -> if (pressed) Cue.stopAll(); true }.build(),
+        def = KeybindHelper.builder().action { pressed: Boolean ->
+            if (pressed) Cue.stopAll()
+            true
+        }.build(),
         description = "Stops every sound OofMod is playing. It has no key until you set one.",
         category = SOUNDS,
         subcategory = GENERAL,
@@ -220,43 +223,94 @@ object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofM
             if (!enabled) Cue.stopAll()
             false
         }
-        addCallback(::mobKills) { refreshDetection(); false }
-        addCallback(::builtInMessages) { ServerMessages.reload(); false }
-        addCallback(::killMessages) { ServerMessages.reload(); false }
-        addCallback(::deathMessages) { ServerMessages.reload(); false }
-        addCallback(::winMessages) { ServerMessages.reload(); false }
-        addCallback(::winTitles) { ServerMessages.reload(); false }
-        addCallback(::deathTitles) { ServerMessages.reload(); false }
+        addCallback(::mobKills) {
+            refreshDetection()
+            false
+        }
+        addCallback(::builtInMessages) {
+            ServerMessages.reload()
+            false
+        }
+        addCallback(::killMessages) {
+            ServerMessages.reload()
+            false
+        }
+        addCallback(::deathMessages) {
+            ServerMessages.reload()
+            false
+        }
+        addCallback(::winMessages) {
+            ServerMessages.reload()
+            false
+        }
+        addCallback(::winTitles) {
+            ServerMessages.reload()
+            false
+        }
+        addCallback(::deathTitles) {
+            ServerMessages.reload()
+            false
+        }
         hideIf(::killFile) { killChoice != SoundChoice.FILE }
         hideIf(::killFolder) { killChoice != SoundChoice.FOLDER }
-        addCallback(::killChoice) { refreshHidden(); false }
+        addCallback(::killChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::finalKillFile) { finalKillChoice != SoundChoice.FILE }
         hideIf(::finalKillFolder) { finalKillChoice != SoundChoice.FOLDER }
-        addCallback(::finalKillChoice) { refreshHidden(); false }
+        addCallback(::finalKillChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::multiKillFile) { multiKillChoice != SoundChoice.FILE }
         hideIf(::multiKillFolder) { multiKillChoice != SoundChoice.FOLDER }
-        addCallback(::multiKillChoice) { refreshHidden(); false }
+        addCallback(::multiKillChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::streakFile) { streakChoice != SoundChoice.FILE }
         hideIf(::streakFolder) { streakChoice != SoundChoice.FOLDER }
-        addCallback(::streakChoice) { refreshHidden(); false }
+        addCallback(::streakChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::meleeFile) { meleeChoice != SoundChoice.FILE }
         hideIf(::meleeFolder) { meleeChoice != SoundChoice.FOLDER }
-        addCallback(::meleeChoice) { refreshHidden(); false }
+        addCallback(::meleeChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::bowFile) { bowChoice != SoundChoice.FILE }
         hideIf(::bowFolder) { bowChoice != SoundChoice.FOLDER }
-        addCallback(::bowChoice) { refreshHidden(); false }
+        addCallback(::bowChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::rodFile) { rodChoice != SoundChoice.FILE }
         hideIf(::rodFolder) { rodChoice != SoundChoice.FOLDER }
-        addCallback(::rodChoice) { refreshHidden(); false }
+        addCallback(::rodChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::throwableFile) { throwableChoice != SoundChoice.FILE }
         hideIf(::throwableFolder) { throwableChoice != SoundChoice.FOLDER }
-        addCallback(::throwableChoice) { refreshHidden(); false }
+        addCallback(::throwableChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::deathFile) { deathChoice != SoundChoice.FILE }
         hideIf(::deathFolder) { deathChoice != SoundChoice.FOLDER }
-        addCallback(::deathChoice) { refreshHidden(); false }
+        addCallback(::deathChoice) {
+            refreshHidden()
+            false
+        }
         hideIf(::winFile) { winChoice != SoundChoice.FILE }
         hideIf(::winFolder) { winChoice != SoundChoice.FOLDER }
-        addCallback(::winChoice) { refreshHidden(); false }
+        addCallback(::winChoice) {
+            refreshHidden()
+            false
+        }
     }
 
     fun isOn(cue: Cue): Boolean = when (cue) {
