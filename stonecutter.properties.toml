@@ -5,7 +5,7 @@ mod.version = "5.0.0"
 mod.description = "Plays a sound when you get a kill, die or win a game."
 
 deps.fabric_loader = "0.20.1"
-deps.oneconfig = "1.11.2"
+deps.oneconfig = "1.12.1"
 
 loomx.loom_version = "1.20.1"
 
