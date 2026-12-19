@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [5.0.0]
+### Changed
+
+- Now needs OneConfig 1.12.1 or newer.
+- The 26.4 build now targets 26.4.1.
+
+## [5.0.0] - 2026-12-17
 
 ### Added
 
@@ -25,3 +30,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Volume and pitch for each sound, and an option to vary the pitch.
 - Sounds follow your Master and Players volume on every version.
 - A Stop button and a Stop sounds key to cut playing sounds short.
+
+## [4.2.0] - 2022-08-30
+
+### Fixed
+
+- Fixed a few bugs
+
+## [4.1.0] - 2022-04-16
+
+### Changed
+
+- Errors are handled better
