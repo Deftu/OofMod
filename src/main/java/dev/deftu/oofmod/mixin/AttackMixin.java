@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if <1.9 {
-/*import net.minecraft.client.ClientPlayerInteractionManager;
+/*import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 *///?} else {
@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 //?}
 
 //? if <1.9 {
-/*@Mixin(ClientPlayerInteractionManager.class)
+/*@Mixin(MultiPlayerGameMode.class)
 *///?} else {
 @Mixin(MultiPlayerGameMode.class)
 //?}
