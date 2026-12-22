@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 //? if >=1.9 {
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.damagesource.DamageSource;
+import java.util.Objects;
 //?}
 
 // These run for every entity event packet, so they watch the calls with @WrapWithCondition and always let them run,
@@ -42,7 +43,7 @@ public class EntityEventMixin {
         if (attacker == null) {
             // Servers behind protocol translators often leave out who dealt the damage.
             KillDetector.onHurt(entity, null);
-        } else if (attacker.equals(Minecraft.getInstance().player)) {
+        } else if (Objects.equals(attacker, Minecraft.getInstance().player)) {
             KillType type = Platform.projectileType(source.getDirectEntity());
             KillDetector.onHurt(entity, type == null ? KillType.MELEE : type);
         }
