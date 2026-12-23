@@ -7,11 +7,14 @@ package dev.deftu.oofmod.detect
  */
 object ServerMessages {
     @Volatile
-    private lateinit var formats: MessageFormats
+    private var loaded: MessageFormats? = null
+
+    private val formats: MessageFormats
+        get() = checkNotNull(loaded) { "The message formats aren't loaded yet" }
 
     /** Compiles the built-in formats and the player's messages, at startup and whenever the player edits them */
     fun reload() {
-        formats = MessageFormatLoader.load()
+        loaded = MessageFormatLoader.load()
     }
 
     /** Drops color codes and turns anything outside printable ASCII into a single space */
