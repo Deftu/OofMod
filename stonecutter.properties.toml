@@ -8,6 +8,7 @@ deps.oneconfig = "1.12.1"
 
 publish.modrinth = "9TE1LEsK"
 publish.curseforge = ""
+publish.github = "Deftu/OofMod"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
