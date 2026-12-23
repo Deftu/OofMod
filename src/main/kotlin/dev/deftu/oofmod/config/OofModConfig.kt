@@ -10,7 +10,9 @@ import dev.deftu.oofmod.sound.SoundChoice
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
+import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
+import java.net.URI
 
 object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofMod.ICON) {
     private const val SOUNDS = "Sounds"
@@ -22,6 +24,7 @@ object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofM
     private const val BUILT_IN = "Built in"
     private const val CUSTOM = "Your messages"
     private const val TEST = "Try a message"
+    private const val SUPPORT = "Support"
 
     var enabled by masterToggle(def = false)
 
@@ -212,6 +215,46 @@ object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofM
         subcategory = TEST,
     )
     val testButton by button(name = "Check it", text = "Check", category = SERVERS, subcategory = TEST) { MessageTester.test(testMessage) }
+
+    val openDiscord by button(
+        name = "Discord",
+        text = "Join",
+        description = "Get help or suggest features.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+
+    val reportBug by button(
+        name = "Report a bug",
+        text = "Open",
+        description = "Open an issue on GitHub.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://github.com/Deftu/OofMod/issues")) }
+
+    val copyDebugInfo by button(
+        name = "Debug info",
+        text = "Copy",
+        description = "Copies your versions and mod list, so you can paste them into a bug report.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DebugInfo.copy() }
+
+    val openKofi by button(
+        name = "Ko-fi",
+        text = "Open",
+        description = "Leave a tip if you enjoy the mod.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/kofi")) }
+
+    val moreMods by button(
+        name = "More of my mods",
+        text = "Open",
+        description = "See my other mods on Modrinth.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/modrinth")) }
 
     @Volatile
     var detection = DetectionSettings(enabled = false, mobKills = false)
