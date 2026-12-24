@@ -222,7 +222,7 @@ object OofModConfig : KtConfig("oofmod.json", OofMod.NAME, Category.COMBAT, OofM
         description = "Get help or suggest features.",
         category = SUPPORT,
         subcategory = SUPPORT,
-    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+    ) { DesktopHelper.browse(URI("https://discord.gg/ubpYRpUknB")) }
 
     val reportBug by button(
         name = "Report a bug",
